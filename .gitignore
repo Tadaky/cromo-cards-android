@@ -1,0 +1,18 @@
+# Gradle
+.gradle/
+**/build/
+
+# Local machine files
+local.properties
+*.iml
+.idea/
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Signing keys and secrets
+*.jks
+*.keystore
+keystore.properties
