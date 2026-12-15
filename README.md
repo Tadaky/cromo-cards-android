@@ -1,5 +1,9 @@
 # Cromo Cards Android — protótipo
 
+<p align="center">
+  <img src="store-assets/cromo-cards-icon-512.png" alt="Ícone do Cromo Cards" width="180">
+</p>
+
 Cliente Android open source para acessar o Cromo Cards sem recriar o site.
 
 ## Baixar e instalar
