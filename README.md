@@ -1,4 +1,4 @@
-# Cromo Cards Android — protótipo
+# Cromo Cards Android — protótipo (Não oficial)
 
 <p align="center">
   <img src="store-assets/cromo-cards-icon-512.png" alt="Ícone do Cromo Cards" width="180">
