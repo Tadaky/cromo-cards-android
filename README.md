@@ -19,7 +19,6 @@ Também é possível baixar o código-fonte em **Code → Download ZIP**.
 - JavaScript, armazenamento DOM e cookies persistentes habilitados.
 - O botão voltar navega dentro do site antes de fechar o app.
 - Perfil automático de compatibilidade ou desempenho conforme o aparelho.
-- Ícone baseado na imagem fornecida para este app.
 
 ## Compilar
 
