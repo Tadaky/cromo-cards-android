@@ -5,7 +5,11 @@ import android.app.ActivityManager;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
-import android.view.KeyEvent;
+import android.view.View;
+import android.view.Window;
+import android.view.WindowInsets;
+import android.view.WindowInsetsController;
+import android.graphics.Insets;
 import android.webkit.CookieManager;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
@@ -26,6 +30,24 @@ public class MainActivity extends Activity {
         return totalRamGb <= 8 || Build.VERSION.SDK_INT <= Build.VERSION_CODES.S;
     }
 
+    private void configureSystemBars() {
+        Window window = getWindow();
+        window.setStatusBarColor(android.graphics.Color.rgb(17, 24, 39));
+        window.setNavigationBarColor(android.graphics.Color.rgb(17, 24, 39));
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            WindowInsetsController controller = window.getInsetsController();
+            if (controller != null) {
+                controller.setSystemBarsAppearance(
+                        0,
+                        WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+                                | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS
+                );
+            }
+        } else {
+            window.getDecorView().setSystemUiVisibility(0);
+        }
+    }
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -34,7 +56,20 @@ public class MainActivity extends Activity {
         Log.i(TAG, compatibilityProfile ? "Perfil compatibilidade" : "Perfil desempenho");
 
         webView = new WebView(this);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            getWindow().setDecorFitsSystemWindows(true);
+            webView.setWindowInsetsAnimationCallback(null);
+            webView.setOnApplyWindowInsetsListener((view, insets) -> {
+                Insets systemInsets = insets.getInsets(WindowInsets.Type.statusBars()
+                        | WindowInsets.Type.navigationBars());
+                view.setPadding(0, systemInsets.top, 0, systemInsets.bottom);
+                return insets;
+            });
+        } else {
+            webView.setSystemUiVisibility(View.SYSTEM_UI_FLAG_VISIBLE);
+        }
         setContentView(webView);
+        configureSystemBars();
 
         CookieManager cookies = CookieManager.getInstance();
         cookies.setAcceptCookie(true);
