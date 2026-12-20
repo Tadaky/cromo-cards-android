@@ -1,4 +1,4 @@
 versionCode=4
 versionName=0.1.3
-status=build-local
-published=false
+status=published
+published=true
